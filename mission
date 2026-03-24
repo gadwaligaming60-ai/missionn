@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Laiba 👀</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  color: #00ffcc;
+  font-family: monospace;
+  text-align: center;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+#box {
+  position: relative;
+  margin-top: 15%;
+  font-size: 22px;
+  z-index: 2;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice { background: #222; color: white; }
+
+#secretBtn {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  opacity: 0.1;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="box">
+  <h2>🔐 Incoming Transmission...</h2>
+  <button id="start">Accept Mission</button>
+</div>
+
+<button id="secretBtn">?</button>
+
+<audio id="bgmusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ⭐ STARS */
+let canvas = document.getElementById("stars");
+let ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<120;i++){
+  stars.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*2,
+    speed: Math.random()*0.5
+  });
+}
+
+function animateStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "white";
+
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+    ctx.fill();
+
+    s.y += s.speed;
+    if(s.y > canvas.height) s.y = 0;
+  });
+
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+/* 🎬 FLOW */
+let box = document.getElementById("box");
+
+function typeLine(text, delay){
+  return new Promise(resolve=>{
+    setTimeout(()=>{
+      box.innerHTML += "<br>" + text;
+      resolve();
+    },delay);
+  });
+}
+
+document.getElementById("start").onclick = async ()=>{
+  document.getElementById("bgmusic").play();
+  box.innerHTML = "";
+
+  await typeLine("Identity Verified...",800);
+  await typeLine("Hello Laiba 👀",1200);
+  await typeLine("Welcome to your private universe 🌌",1500);
+  await typeLine("I made this randomly... but also not really 😄",2000);
+
+  await askQ1();
+};
+
+/* QUESTIONS */
+
+function clearBox(){
+  box.innerHTML = "";
+}
+
+function createButtons(q, yesText="Yes 😌", noText="No 💀", yesAction){
+  clearBox();
+  box.innerHTML = q + "<br><br>";
+
+  let yes=document.createElement("button");
+  yes.innerText=yesText;
+  yes.className="choice";
+
+  let no=document.createElement("button");
+  no.innerText=noText;
+  no.className="choice";
+
+  no.onmouseover=()=>{
+    no.style.position="absolute";
+    no.style.left=Math.random()*80+"%";
+    no.style.top=Math.random()*80+"%";
+  };
+
+  yes.onclick = yesAction;
+
+  box.appendChild(yes);
+  box.appendChild(no);
+}
+
+function askQ1(){
+  createButtons(
+    "Do you enjoy talking to me? 😏",
+    "Yes 😌","No 💀",
+    ()=>askQ2()
+  );
+}
+
+function askQ2(){
+  createButtons(
+    "Be honest... do I ever make you smile? 😄",
+    "Sometimes 👀","Never 💀",
+    ()=>askQ3()
+  );
+}
+
+function askQ3(){
+  createButtons(
+    "Would you miss our chats if they suddenly stopped? 👀",
+    "Maybe 😶","Not really 💀",
+    ()=>askFinal()
+  );
+}
+
+function askFinal(){
+  clearBox();
+  typeLine("Hmm...",800).then(()=>{
+    return typeLine("I just wanted to say something 💫",1500);
+  }).then(()=>{
+    return typeLine("I actually enjoy talking to you… like genuinely 💖",2000);
+  }).then(()=>{
+    setTimeout(()=>{
+      createButtons(
+        "So… should I keep doing things like this for you? 😏",
+        "Yes (obviously)","No",
+        ()=>{
+          document.body.innerHTML += "<h1 style='z-index:2; position:relative;'>Good 😌<br>I was hoping you'd say that 💫</h1>";
+        }
+      );
+    },2000);
+  });
+}
+
+/* 🔐 SECRET */
+document.getElementById("secretBtn").onclick=()=>{
+  alert("You found the hidden part 😳\n\nI didn’t say this there...\nBut you're actually kinda special to me 💖");
+};
+</script>
+
+</body>
+</html>
